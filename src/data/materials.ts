@@ -1,0 +1,170 @@
+import { MaterialItem } from '@/types';
+
+export const materialList: MaterialItem[] = [
+  {
+    id: '1',
+    name: '一级毛竹篾',
+    category: 'bamboo',
+    categoryName: '竹篾类',
+    unit: '捆',
+    stock: 45,
+    minStock: 20,
+    unitPrice: 68,
+    supplier: '福建竹艺厂',
+    lastPurchaseTime: '2026-06-10',
+    description: '5年生毛竹，韧性好，不易断裂，用于骨架扎制'
+  },
+  {
+    id: '2',
+    name: '细竹篾条',
+    category: 'bamboo',
+    categoryName: '竹篾类',
+    unit: '捆',
+    stock: 80,
+    minStock: 30,
+    unitPrice: 45,
+    supplier: '福建竹艺厂',
+    lastPurchaseTime: '2026-06-10',
+    description: '精细加工，用于细节造型'
+  },
+  {
+    id: '3',
+    name: '金箔纸（仿金）',
+    category: 'paper',
+    categoryName: '彩纸类',
+    unit: '张',
+    stock: 2500,
+    minStock: 1000,
+    unitPrice: 2.5,
+    supplier: '浙江纸业',
+    lastPurchaseTime: '2026-06-05',
+    description: '仿金箔效果，光泽度好，不易褪色'
+  },
+  {
+    id: '4',
+    name: '银箔纸（仿银）',
+    category: 'paper',
+    categoryName: '彩纸类',
+    unit: '张',
+    stock: 1800,
+    minStock: 800,
+    unitPrice: 2.2,
+    supplier: '浙江纸业',
+    lastPurchaseTime: '2026-06-05',
+    description: '仿银箔效果，光泽细腻'
+  },
+  {
+    id: '5',
+    name: '大红色蜡光纸',
+    category: 'paper',
+    categoryName: '彩纸类',
+    unit: '张',
+    stock: 600,
+    minStock: 300,
+    unitPrice: 1.5,
+    supplier: '广东彩印',
+    lastPurchaseTime: '2026-06-01',
+    description: '双面蜡光，色泽鲜艳'
+  },
+  {
+    id: '6',
+    name: '白棉纸（糊裱用）',
+    category: 'paper',
+    categoryName: '彩纸类',
+    unit: '刀',
+    stock: 25,
+    minStock: 15,
+    unitPrice: 85,
+    supplier: '安徽宣纸厂',
+    lastPurchaseTime: '2026-05-28',
+    description: '手工棉纸，纤维长，韧性极好，糊裱专用'
+  },
+  {
+    id: '7',
+    name: '环保糯米胶',
+    category: 'glue',
+    categoryName: '胶类',
+    unit: '桶',
+    stock: 12,
+    minStock: 5,
+    unitPrice: 120,
+    supplier: '上海胶业',
+    lastPurchaseTime: '2026-06-08',
+    description: '糯米制作，环保无毒，粘合度高'
+  },
+  {
+    id: '8',
+    name: '白乳胶',
+    category: 'glue',
+    categoryName: '胶类',
+    unit: '桶',
+    stock: 8,
+    minStock: 3,
+    unitPrice: 45,
+    supplier: '上海胶业',
+    lastPurchaseTime: '2026-06-08',
+    description: '通用粘合，干后透明'
+  },
+  {
+    id: '9',
+    name: '16号镀锌铁丝',
+    category: 'wire',
+    categoryName: '铁丝类',
+    unit: '卷',
+    stock: 18,
+    minStock: 10,
+    unitPrice: 32,
+    supplier: '河北五金',
+    lastPurchaseTime: '2026-06-02',
+    description: '骨架加固用，不易生锈'
+  },
+  {
+    id: '10',
+    name: '22号细铁丝',
+    category: 'wire',
+    categoryName: '铁丝类',
+    unit: '卷',
+    stock: 25,
+    minStock: 12,
+    unitPrice: 18,
+    supplier: '河北五金',
+    lastPurchaseTime: '2026-06-02',
+    description: '细节绑扎，造型用'
+  },
+  {
+    id: '11',
+    name: '彩绘颜料套装',
+    category: 'decoration',
+    categoryName: '装饰类',
+    unit: '套',
+    stock: 6,
+    minStock: 3,
+    unitPrice: 168,
+    supplier: '美术用品店',
+    lastPurchaseTime: '2026-05-20',
+    description: '12色专业彩绘颜料，色彩饱满'
+  },
+  {
+    id: '12',
+    name: 'LED小灯串',
+    category: 'decoration',
+    categoryName: '装饰类',
+    unit: '串',
+    stock: 35,
+    minStock: 20,
+    unitPrice: 12,
+    supplier: '义乌小商品',
+    lastPurchaseTime: '2026-06-12',
+    description: '暖白光，别墅灵屋装饰用'
+  }
+];
+
+export const materialCategories = [
+  { key: 'all', name: '全部材料' },
+  { key: 'bamboo', name: '竹篾类' },
+  { key: 'paper', name: '彩纸类' },
+  { key: 'glue', name: '胶类' },
+  { key: 'wire', name: '铁丝类' },
+  { key: 'decoration', name: '装饰类' },
+  { key: 'other', name: '其他' }
+];

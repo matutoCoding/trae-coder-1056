@@ -1,0 +1,434 @@
+@use '@/styles/variables.scss' as *;
+
+.pageContainer {
+  min-height: 100vh;
+  background: linear-gradient(180deg, rgba(142, 68, 173, 0.04) 0%, $color-bg-page 280rpx);
+  padding-bottom: $spacing-xl;
+}
+
+.header {
+  background: linear-gradient(135deg, #8E44AD 0%, #9B59B6 100%);
+  padding: $spacing-lg $page-padding $spacing-xl;
+  border-radius: 0 0 $radius-xl $radius-xl;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-lg;
+}
+
+.title {
+  font-size: 44rpx;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+}
+
+.subtitle {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: $spacing-xs;
+  margin-bottom: $spacing-lg;
+}
+
+.summaryRow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-sm;
+}
+
+.summaryCard {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  backdrop-filter: blur(10rpx);
+}
+
+.summaryLabel {
+  font-size: $font-size-xs;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: $spacing-xs;
+}
+
+.summaryValue {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+}
+
+.summarySub {
+  font-size: $font-size-xs;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 4rpx;
+}
+
+.tabsBar {
+  display: flex;
+  padding: 0 $page-padding;
+  margin-bottom: $spacing-lg;
+  background: $color-bg-card;
+  margin: 0 $page-padding $spacing-lg;
+  border-radius: $radius-lg;
+  padding: $spacing-xs;
+  box-shadow: $shadow-card;
+}
+
+.tabItem {
+  flex: 1;
+  padding: $spacing-md;
+  border-radius: $radius-md;
+  text-align: center;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+  transition: all $transition-base;
+
+  &.active {
+    background: linear-gradient(135deg, #8E44AD 0%, #9B59B6 100%);
+    color: $color-text-white;
+  }
+}
+
+.section {
+  padding: 0 $page-padding;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: flex;
+  align-items: center;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 8rpx;
+    height: 32rpx;
+    background: linear-gradient(180deg, #8E44AD 0%, #9B59B6 100%);
+    border-radius: 4rpx;
+    margin-right: $spacing-sm;
+  }
+}
+
+.sectionAction {
+  font-size: $font-size-sm;
+  color: #8E44AD;
+  font-weight: $font-weight-medium;
+}
+
+.deliveryCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.deliveryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-md;
+  padding-bottom: $spacing-md;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.deliveryNo {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  font-family: monospace;
+  margin-bottom: $spacing-xs;
+}
+
+.deliveryType {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+  background: rgba(142, 68, 173, 0.1);
+  color: #8E44AD;
+  font-weight: $font-weight-medium;
+}
+
+.deliveryStatus {
+  padding: 6rpx 20rpx;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+
+  &.waiting { background: rgba(127, 140, 141, 0.1); color: $color-text-tertiary; }
+  &.delivering { background: rgba(41, 128, 185, 0.1); color: $color-info; }
+  &.received { background: rgba(39, 174, 96, 0.1); color: $color-success; }
+  &.returned { background: rgba(192, 57, 43, 0.1); color: $color-error; }
+}
+
+.customerInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+  padding-bottom: $spacing-md;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.customerAvatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8E44AD 0%, #9B59B6 100%);
+  @include flex-center;
+  color: $color-text-white;
+  font-weight: $font-weight-bold;
+  font-size: $font-size-md;
+  flex-shrink: 0;
+}
+
+.customerDetail {
+  flex: 1;
+  min-width: 0;
+}
+
+.customerName {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 4rpx;
+}
+
+.customerPhone {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  font-family: monospace;
+}
+
+.customerAddress {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+  padding-bottom: $spacing-md;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.addressIcon {
+  font-size: $font-size-md;
+  color: #8E44AD;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.addressText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.deliveryMeta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.metaLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.metaValue {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.deliveryActions {
+  display: flex;
+  gap: $spacing-sm;
+  justify-content: flex-end;
+}
+
+.btn {
+  @include button-reset;
+  height: $button-height-sm;
+  padding: 0 $spacing-lg;
+  border-radius: $radius-button;
+  font-size: $font-size-sm;
+  min-width: 140rpx;
+
+  &.primary {
+    background: linear-gradient(135deg, #8E44AD 0%, #9B59B6 100%);
+    color: $color-text-white;
+  }
+
+  &.outline {
+    background: transparent;
+    border: 1rpx solid $color-border;
+    color: $color-text-secondary;
+  }
+
+  &.success {
+    background: linear-gradient(135deg, $color-success 0%, #2ECC71 100%);
+    color: $color-text-white;
+  }
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.ledgerTabs {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-xs;
+  box-shadow: $shadow-card;
+}
+
+.ledgerTab {
+  flex: 1;
+  padding: $spacing-md;
+  border-radius: $radius-md;
+  text-align: center;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+  transition: all $transition-base;
+
+  &.active {
+    &.income {
+      background: rgba(39, 174, 96, 0.1);
+      color: $color-success;
+    }
+    &.expense {
+      background: rgba(192, 57, 43, 0.1);
+      color: $color-error;
+    }
+    &.all {
+      background: rgba(139, 69, 19, 0.1);
+      color: $color-primary;
+    }
+  }
+}
+
+.ledgerCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.ledgerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.ledgerLeft {
+  flex: 1;
+  min-width: 0;
+}
+
+.ledgerType {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  margin-bottom: $spacing-sm;
+
+  &.income {
+    background: rgba(39, 174, 96, 0.1);
+    color: $color-success;
+  }
+  &.expense {
+    background: rgba(192, 57, 43, 0.1);
+    color: $color-error;
+  }
+}
+
+.ledgerCat {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.ledgerDesc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  @include text-ellipsis;
+  margin-bottom: $spacing-xs;
+}
+
+.ledgerOrder {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  font-family: monospace;
+}
+
+.ledgerAmount {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  flex-shrink: 0;
+  margin-left: $spacing-md;
+
+  &.income { color: $color-success; }
+  &.expense { color: $color-error; }
+}
+
+.ledgerFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: $spacing-md;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid $color-divider;
+}
+
+.ledgerTime {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.ledgerOperator {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.emptyState {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-xl * 2;
+  text-align: center;
+  box-shadow: $shadow-card;
+}
+
+.emptyIcon {
+  font-size: 120rpx;
+  margin-bottom: $spacing-md;
+  opacity: 0.5;
+}
+
+.emptyText {
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+}

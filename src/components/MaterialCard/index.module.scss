@@ -1,0 +1,114 @@
+@use '@/styles/variables.scss' as *;
+
+.materialCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-md;
+}
+
+.left {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.category {
+  display: inline-block;
+  padding: 2rpx 16rpx;
+  background: rgba(139, 69, 19, 0.08);
+  color: $color-primary;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+}
+
+.right {
+  text-align: right;
+}
+
+.stockInfo {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-xs;
+}
+
+.stockNum {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+}
+
+.unit {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.stockBadge {
+  margin-top: $spacing-xs;
+  display: inline-block;
+  padding: 2rpx 16rpx;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+
+  &.normal {
+    background: rgba(39, 174, 96, 0.1);
+    color: $color-success;
+  }
+
+  &.warn {
+    background: rgba(243, 156, 18, 0.1);
+    color: $color-warning;
+  }
+
+  &.danger {
+    background: rgba(231, 76, 60, 0.1);
+    color: $color-urgent;
+  }
+}
+
+.infoRow {
+  display: flex;
+  padding: $spacing-sm 0;
+  border-top: 1rpx solid $color-divider;
+
+  &:first-of-type {
+    margin-top: $spacing-md;
+  }
+}
+
+.label {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  width: 160rpx;
+  flex-shrink: 0;
+}
+
+.value {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  flex: 1;
+}
+
+.priceValue {
+  color: $color-urgent;
+  font-weight: $font-weight-medium;
+}

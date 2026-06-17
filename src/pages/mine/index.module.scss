@@ -1,0 +1,267 @@
+@use '@/styles/variables.scss' as *;
+
+.pageContainer {
+  min-height: 100vh;
+  background: linear-gradient(180deg, rgba(139, 69, 19, 0.04) 0%, $color-bg-page 400rpx);
+  padding-bottom: $spacing-xl;
+}
+
+.header {
+  background: linear-gradient(135deg, #6B3410 0%, #8B4513 50%, #A0522D 100%);
+  padding: $spacing-xl $page-padding $spacing-xl * 2;
+  border-radius: 0 0 $radius-xl $radius-xl;
+  box-shadow: $shadow-card;
+  margin-bottom: -60rpx;
+  position: relative;
+}
+
+.shopInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+}
+
+.shopLogo {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: $radius-lg;
+  background: linear-gradient(135deg, #D4A574 0%, #E8C9A8 100%);
+  @include flex-center;
+  font-size: 60rpx;
+  font-weight: $font-weight-bold;
+  color: #fff;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.2);
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.shopDetail {
+  flex: 1;
+  min-width: 0;
+}
+
+.shopName {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  margin-bottom: $spacing-xs;
+}
+
+.shopSlogan {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: $spacing-sm;
+}
+
+.shopTag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+  color: $color-text-white;
+}
+
+.statsSection {
+  margin: 0 $page-padding;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-float;
+  position: relative;
+  z-index: 2;
+  margin-bottom: $spacing-lg;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-md;
+}
+
+.statItem {
+  text-align: center;
+}
+
+.statValue {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  margin-bottom: 4rpx;
+}
+
+.statLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.section {
+  margin: 0 $page-padding $spacing-lg;
+}
+
+.sectionCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-md 0;
+  box-shadow: $shadow-card;
+  overflow: hidden;
+}
+
+.sectionTitle {
+  padding: 0 $spacing-lg $spacing-md;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-secondary;
+  display: flex;
+  align-items: center;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 6rpx;
+    height: 24rpx;
+    background: linear-gradient(180deg, $color-primary 0%, $color-secondary 100%);
+    border-radius: 3rpx;
+    margin-right: $spacing-sm;
+  }
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  padding: $spacing-md $spacing-lg;
+  gap: $spacing-md;
+  transition: background $transition-fast;
+
+  &:active {
+    background: $color-bg-hover;
+  }
+
+  & + & {
+    border-top: 1rpx solid $color-divider;
+  }
+}
+
+.menuIcon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: $radius-md;
+  @include flex-center;
+  font-size: 32rpx;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  flex-shrink: 0;
+
+  &.iconShop { background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%); }
+  &.iconStaff { background: linear-gradient(135deg, #2980B9 0%, #3498DB 100%); }
+  &.iconData { background: linear-gradient(135deg, #27AE60 0%, #2ECC71 100%); }
+  &.iconTaboo { background: linear-gradient(135deg, #E67E22 0%, #F39C12 100%); }
+  &.iconBackup { background: linear-gradient(135deg, #8E44AD 0%, #9B59B6 100%); }
+  &.iconAbout { background: linear-gradient(135deg, #7F8C8D 0%, #95A5A6 100%); }
+  &.iconFeedback { background: linear-gradient(135deg, #16A085 0%, #1ABC9C 100%); }
+  &.iconSetting { background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%); }
+}
+
+.menuContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.menuTitle {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+  margin-bottom: 4rpx;
+}
+
+.menuDesc {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.menuArrow {
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+  flex-shrink: 0;
+}
+
+.badge {
+  display: inline-block;
+  min-width: 32rpx;
+  height: 32rpx;
+  padding: 0 10rpx;
+  border-radius: $radius-round;
+  background: $color-urgent;
+  color: $color-text-white;
+  font-size: 20rpx;
+  font-weight: $font-weight-bold;
+  @include flex-center;
+  margin-left: $spacing-xs;
+}
+
+.tabooCard {
+  background: linear-gradient(135deg, #FDF8F0 0%, #FAF0E0 100%);
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  border: 2rpx solid rgba(139, 69, 19, 0.1);
+}
+
+.tabooHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+  padding-bottom: $spacing-md;
+  border-bottom: 2rpx dashed rgba(139, 69, 19, 0.2);
+}
+
+.tabooIcon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #E67E22 0%, #F39C12 100%);
+  @include flex-center;
+  font-size: 28rpx;
+  font-weight: $font-weight-bold;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.tabooTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+}
+
+.tabooList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.tabooItem {
+  display: flex;
+  gap: $spacing-sm;
+  align-items: flex-start;
+}
+
+.tabooDot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: $color-warning;
+  margin-top: 14rpx;
+  flex-shrink: 0;
+}
+
+.tabooText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.7;
+  flex: 1;
+}
+
+.tabooText strong {
+  color: $color-error;
+  font-weight: $font-weight-semibold;
+}

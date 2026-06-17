@@ -1,0 +1,171 @@
+import { StyleItem } from '@/types';
+
+export const styleList: StyleItem[] = [
+  {
+    id: '1',
+    name: '三层豪华灵屋',
+    category: 'traditional',
+    categoryName: '传统',
+    price: 2880,
+    image: 'https://picsum.photos/id/787/400/400',
+    tags: ['热销', '经典款'],
+    description: '传统中式三层灵屋，飞檐翘角，雕梁画栋，配有庭院花园，做工精细，用料考究。',
+    craftDays: 7,
+    materials: ['上等竹篾', '金箔纸', '彩绘纸', '木质底座'],
+    size: '120cm × 80cm × 150cm',
+    isHot: true
+  },
+  {
+    id: '2',
+    name: '金山银山套装',
+    category: 'traditional',
+    categoryName: '传统',
+    price: 680,
+    image: 'https://picsum.photos/id/1044/400/400',
+    tags: ['套装', '常用'],
+    description: '金山银山一对，金箔贴面，寓意财源广进，来世富足。',
+    craftDays: 2,
+    materials: ['竹篾骨架', '金箔纸', '银箔纸'],
+    size: '60cm × 40cm × 80cm（单座）'
+  },
+  {
+    id: '3',
+    name: '大元宝百个套装',
+    category: 'traditional',
+    categoryName: '传统',
+    price: 188,
+    image: 'https://picsum.photos/id/225/400/400',
+    tags: ['经济实惠'],
+    description: '手工折叠金元宝百个，选料精良，折叠工整。',
+    craftDays: 1,
+    materials: ['金箔纸', '银箔纸'],
+    size: '单个 15cm × 10cm'
+  },
+  {
+    id: '4',
+    name: '童男童女一对',
+    category: 'traditional',
+    categoryName: '传统',
+    price: 580,
+    image: 'https://picsum.photos/id/1027/400/400',
+    tags: ['传统', '手工绘制'],
+    description: '传统纸扎童男童女，手工彩绘服饰面容，神态安详。',
+    craftDays: 3,
+    materials: ['竹篾骨架', '白棉纸', '彩绘颜料'],
+    size: '高 80cm'
+  },
+  {
+    id: '5',
+    name: '高级纸扎轿车',
+    category: 'modern',
+    categoryName: '现代',
+    price: 1280,
+    image: 'https://picsum.photos/id/119/400/400',
+    tags: ['现代款', '热销'],
+    description: '1:10比例仿真豪华轿车，细节逼真，车轮可动，可定制车牌。',
+    craftDays: 4,
+    materials: ['竹篾骨架', '高光纸', '印刷贴纸'],
+    size: '50cm × 20cm × 18cm',
+    isHot: true
+  },
+  {
+    id: '6',
+    name: '豪华别墅套装',
+    category: 'modern',
+    categoryName: '现代',
+    price: 3680,
+    image: 'https://picsum.photos/id/1082/400/400',
+    tags: ['现代款', '新品'],
+    description: '现代独栋豪华别墅，带花园泳池车库，内设家具家电齐全。',
+    craftDays: 10,
+    materials: ['竹篾骨架', '高光纸', '迷你家具', 'LED灯'],
+    size: '150cm × 100cm × 120cm',
+    isNew: true
+  },
+  {
+    id: '7',
+    name: '纸扎智能手机',
+    category: 'modern',
+    categoryName: '现代',
+    price: 168,
+    image: 'https://picsum.photos/id/201/400/400',
+    tags: ['现代款', '实用'],
+    description: '仿真智能手机，带充电器耳机套装，屏幕可定制照片。',
+    craftDays: 1,
+    materials: ['硬纸板', '高光膜', '印刷贴纸'],
+    size: '18cm × 9cm'
+  },
+  {
+    id: '8',
+    name: '家电套装组合',
+    category: 'modern',
+    categoryName: '现代',
+    price: 880,
+    image: 'https://picsum.photos/id/96/400/400',
+    tags: ['套装', '现代款'],
+    description: '电视、冰箱、空调、洗衣机四件套，现代家居必备。',
+    craftDays: 3,
+    materials: ['竹篾骨架', '高光纸', '印刷面板'],
+    size: '电视 40cm / 冰箱 50cm / 空调 35cm / 洗衣机 30cm'
+  },
+  {
+    id: '9',
+    name: '名牌包包套装',
+    category: 'modern',
+    categoryName: '现代',
+    price: 388,
+    image: 'https://picsum.photos/id/103/400/400',
+    tags: ['现代款', '新品'],
+    description: '多款仿真名牌包包，做工精细，皮质纹理清晰。',
+    craftDays: 2,
+    materials: ['特种纸', '金属配件', '印刷图案'],
+    size: '25cm × 18cm（大号）',
+    isNew: true
+  },
+  {
+    id: '10',
+    name: '大型灵屋定制',
+    category: 'custom',
+    categoryName: '定制',
+    price: 0,
+    image: 'https://picsum.photos/id/3/400/400',
+    tags: ['定制', '面谈'],
+    description: '根据客户需求定制各种规格灵屋，层数、大小、装饰均可定制。',
+    craftDays: 15,
+    materials: ['按需求定制'],
+    size: '按需定制'
+  },
+  {
+    id: '11',
+    name: '现代私人定制',
+    category: 'custom',
+    categoryName: '定制',
+    price: 0,
+    image: 'https://picsum.photos/id/160/400/400',
+    tags: ['定制', '创新'],
+    description: '来图定制各类现代款式，房产、车辆、物品等均可按需求制作。',
+    craftDays: 10,
+    materials: ['按需求定制'],
+    size: '按需定制'
+  },
+  {
+    id: '12',
+    name: '纸扎麻将桌套装',
+    category: 'modern',
+    categoryName: '现代',
+    price: 488,
+    image: 'https://picsum.photos/id/230/400/400',
+    tags: ['趣味', '现代款'],
+    description: '自动麻将桌+麻将+椅子全套，含四把椅子，麻将牌逼真。',
+    craftDays: 3,
+    materials: ['竹篾骨架', '彩印纸', '迷你麻将'],
+    size: '桌面 30cm × 30cm'
+  }
+];
+
+export const styleCategories = [
+  { key: 'all', name: '全部款式' },
+  { key: 'traditional', name: '传统纸扎' },
+  { key: 'modern', name: '现代纸扎' },
+  { key: 'custom', name: '定制款式' }
+];

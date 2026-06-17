@@ -1,0 +1,74 @@
+@use '@/styles/variables.scss' as *;
+
+.statCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  position: relative;
+  overflow: hidden;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.cardBg {
+  position: absolute;
+  top: -30rpx;
+  right: -30rpx;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  opacity: 0.08;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-md;
+}
+
+.title {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  font-weight: $font-weight-normal;
+}
+
+.value {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  line-height: 1.2;
+  margin-bottom: $spacing-xs;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.subTitle {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.trend {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  padding: 2rpx 12rpx;
+  border-radius: $radius-xs;
+
+  &.up {
+    background: rgba(39, 174, 96, 0.1);
+    color: $color-success;
+  }
+
+  &.down {
+    background: rgba(192, 57, 43, 0.1);
+    color: $color-error;
+  }
+}
