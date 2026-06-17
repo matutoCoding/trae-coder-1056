@@ -102,8 +102,8 @@ const ProductionPage: React.FC = () => {
 
       <View className={styles.quickNav}>
         <View className={styles.navItem} onClick={() => handleNavClick('schedule')}>
-          {scheduleList.filter(s => s.status === 'processing').length > 0 && (
-            <View className={styles.navBadge}>{scheduleList.filter(s => s.status === 'processing').length}</View>
+          {schedules.filter(s => s.status === 'processing').length > 0 && (
+            <View className={styles.navBadge}>{schedules.filter(s => s.status === 'processing').length}</View>
           )}
           <View className={classnames(styles.navIcon, styles.icon1)}>工</View>
           <Text className={styles.navText}>制作排期</Text>

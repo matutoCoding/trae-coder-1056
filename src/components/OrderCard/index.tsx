@@ -62,7 +62,7 @@ const OrderCard: React.FC<OrderCardProps> = ({ data, onClick, onUrgent, onRefund
                 加急
               </Button>
             )}
-            <Button className={classnames(styles.btn, styles.primary)}>
+            <Button className={classnames(styles.btn, styles.primary)} onClick={onClick}>
               查看详情
             </Button>
           </View>

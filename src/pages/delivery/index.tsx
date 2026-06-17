@@ -22,6 +22,8 @@ const DeliveryPage: React.FC = () => {
 
   const pendingDelivery = deliveries.filter(d => d.status === 'waiting').length;
   const deliveringCount = deliveries.filter(d => d.status === 'delivering').length;
+  const incomeCount = ledgers.filter(l => l.type === 'income').length;
+  const expenseCount = ledgers.filter(l => l.type === 'expense').length;
 
   const filteredLedger = useMemo(() => {
     if (ledgerFilter === 'all') return ledgers;
@@ -106,12 +108,12 @@ const DeliveryPage: React.FC = () => {
           <View className={styles.summaryCard}>
             <Text className={styles.summaryLabel}>本月收入</Text>
             <Text className={styles.summaryValue}>{formatMoney(totalIncome)}</Text>
-            <Text className={styles.summarySub}>共 {ledgerList.filter(l => l.type === 'income').length} 笔</Text>
+            <Text className={styles.summarySub}>共 {incomeCount} 笔</Text>
           </View>
           <View className={styles.summaryCard}>
             <Text className={styles.summaryLabel}>本月支出</Text>
             <Text className={styles.summaryValue}>{formatMoney(totalExpense)}</Text>
-            <Text className={styles.summarySub}>共 {ledgerList.filter(l => l.type === 'expense').length} 笔</Text>
+            <Text className={styles.summarySub}>共 {expenseCount} 笔</Text>
           </View>
           <View className={styles.summaryCard}>
             <Text className={styles.summaryLabel}>本月利润</Text>
@@ -147,10 +149,10 @@ const DeliveryPage: React.FC = () => {
         <View className={styles.section}>
           <View className={styles.sectionHeader}>
             <Text className={styles.sectionTitle}>配送记录</Text>
-            <Text className={styles.sectionAction}>共 {deliveryList.length} 单</Text>
+            <Text className={styles.sectionAction}>共 {deliveries.length} 单</Text>
           </View>
 
-          {deliveryList.map(d => (
+          {deliveries.map(d => (
             <View
               key={d.id}
               className={styles.deliveryCard}
