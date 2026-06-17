@@ -3,16 +3,17 @@ import { View, Text, ScrollView } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import classnames from 'classnames';
 import styles from './index.module.scss';
-import { orderList, materialList } from '@/data/orders';
-import { scheduleList } from '@/data/schedules';
+import { useStore } from '@/store';
 
 const MinePage: React.FC = () => {
-  const totalOrders = orderList.length;
-  const pendingOrders = orderList.filter(o =>
-    o.status === 'pending' || o.status === 'producing' || o.status === 'delivering'
+  const { orders, getLowStockMaterials, getUrgentOrdersCount } = useStore();
+
+  const totalOrders = orders.length;
+  const pendingOrders = orders.filter(o =>
+    ['pending', 'producing', 'delivering'].includes(o.status)
   ).length;
-  const urgentOrders = orderList.filter(o => o.isUrgent).length;
-  const lowStock = materialList.filter(m => m.stock <= m.minStock * 1.5).length;
+  const urgentOrders = getUrgentOrdersCount();
+  const lowStock = getLowStockMaterials().length;
 
   const menuGroups = [
     {

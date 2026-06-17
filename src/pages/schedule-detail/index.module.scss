@@ -1,28 +1,288 @@
 @use '@/styles/variables.scss' as *;
 
+.pageContainer {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding: $spacing-md $page-padding $spacing-xl;
+}
+
 .container {
   min-height: 100vh;
   background: $color-bg-page;
+}
+
+.empty {
   @include flex-center;
   flex-direction: column;
+  min-height: 80vh;
   padding: $spacing-xl * 2;
 }
-
-.icon {
-  font-size: 160rpx;
-  margin-bottom: $spacing-lg;
-  opacity: 0.4;
+.emptyIcon { font-size: 160rpx; margin-bottom: $spacing-lg; opacity: 0.4; }
+.emptyText { font-size: $font-size-md; color: $color-text-tertiary; margin-bottom: $spacing-xl; }
+.backBtn {
+  @include button-reset;
+  height: $button-height-md;
+  padding: 0 $spacing-xl;
+  border-radius: $radius-button;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  color: $color-text-white;
+  font-size: $font-size-md;
 }
 
-.title {
-  font-size: $font-size-xl;
-  font-weight: $font-weight-semibold;
-  color: $color-text-primary;
+.headerCard {
+  background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+  border-radius: $radius-xl;
+  padding: $spacing-lg;
+  color: $color-text-white;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+.statusRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: $spacing-sm;
 }
+.orderNo { font-size: $font-size-xl; font-weight: $font-weight-bold; }
+.statusTag {
+  padding: 8rpx $spacing-md;
+  border-radius: $radius-round;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+}
+.timeRow {
+  display: flex;
+  gap: $spacing-lg;
+  opacity: 0.85;
+  font-size: $font-size-xs;
+}
+.timeItem {}
+.urgentBanner {
+  display: inline-block;
+  margin-top: $spacing-sm;
+  padding: 8rpx 20rpx;
+  background: rgba(231, 76, 60, 0.25);
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  color: #FFD4CC;
+  font-weight: $font-weight-semibold;
+}
 
-.desc {
+.card {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+.cardTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+  padding-left: $spacing-sm;
+  border-left: 6rpx solid $color-primary;
+}
+
+.styleRow { display: flex; gap: $spacing-md; align-items: flex-start; }
+.styleImg {
+  width: 180rpx; height: 180rpx;
+  border-radius: $radius-md;
+  flex-shrink: 0;
+  background: $color-bg-hover;
+}
+.styleInfo { flex: 1; display: flex; flex-direction: column; gap: $spacing-xs; }
+.styleName { font-size: $font-size-lg; font-weight: $font-weight-semibold; color: $color-text-primary; }
+.styleQty { font-size: $font-size-sm; color: $color-text-tertiary; }
+.priceRow { display: flex; justify-content: space-between; margin-top: $spacing-sm; }
+.priceLabel { font-size: $font-size-sm; color: $color-text-tertiary; }
+.priceValue { font-size: $font-size-lg; font-weight: $font-weight-bold; color: $color-primary; }
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+}
+.infoItem { display: flex; flex-direction: column; gap: 8rpx; }
+.infoItem.full { grid-column: 1 / -1; }
+.infoLabel { font-size: $font-size-xs; color: $color-text-tertiary; }
+.infoValue { font-size: $font-size-md; color: $color-text-primary; font-weight: $font-weight-medium; }
+.infoValue.link { color: #2980B9; text-decoration: underline; }
+
+.scheduleRow {
+  display: flex;
+  gap: $spacing-md;
+  align-items: flex-start;
+  padding: $spacing-sm 0;
+  &:not(:last-child) { border-bottom: 1rpx solid $color-divider; margin-bottom: $spacing-sm; }
+}
+.schedDot {
+  width: 24rpx; height: 24rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 6rpx;
+}
+.schedInfo { flex: 1; }
+.schedTop { display: flex; justify-content: space-between; margin-bottom: 6rpx; }
+.schedName { font-size: $font-size-md; font-weight: $font-weight-medium; color: $color-text-primary; }
+.schedStatus { font-size: $font-size-xs; color: $color-text-tertiary; }
+.schedMeta { font-size: $font-size-xs; color: $color-text-tertiary; margin-bottom: $spacing-xs; }
+.progressBar {
+  height: 8rpx;
+  background: $color-bg-hover;
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+.progressInner { height: 100%; border-radius: 4rpx; transition: width 0.3s ease; }
+
+.remarkBlock { margin-bottom: $spacing-md; }
+.remarkLabel { font-size: $font-size-xs; color: $color-text-tertiary; margin-bottom: 6rpx; }
+.remarkText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  padding: $spacing-sm $spacing-md;
+  background: $color-bg-warm;
+  border-radius: $radius-sm;
+  line-height: 1.7;
+}
+
+.feeRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-sm 0;
+  &:not(:last-child) { border-bottom: 1rpx solid $color-divider; }
+  &.total { padding-top: $spacing-md; border: none; }
+}
+.feeLabel { font-size: $font-size-sm; color: $color-text-secondary; }
+.feeValue { font-size: $font-size-md; color: $color-text-primary; font-weight: $font-weight-medium; }
+.feeValue.deposit { color: $color-success; }
+.feeTotal { font-size: $font-size-xl; font-weight: $font-weight-bold; color: $color-error; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-sm;
+}
+.galleryImg {
+  width: 100%;
+  height: 200rpx;
+  border-radius: $radius-md;
+  background: $color-bg-hover;
+}
+
+.infoList {}
+.listItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: $spacing-sm 0;
+  &:not(:last-child) { border-bottom: 1rpx solid $color-divider; }
+}
+.listLabel { font-size: $font-size-sm; color: $color-text-tertiary; flex-shrink: 0; margin-right: $spacing-md; }
+.listValue {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+  flex: 1;
+  text-align: right;
+  line-height: 1.6;
+}
+
+.badgeTag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  &.excellent { background: rgba(39,174,96,0.1); color: $color-success; }
+  &.good { background: rgba(41,128,185,0.1); color: $color-info; }
+  &.qualified { background: rgba(243,156,18,0.1); color: $color-warning; }
+  &.low { background: rgba(231,76,60,0.1); color: $color-error; }
+  &.normal { background: rgba(46,204,113,0.1); color: $color-success; }
+  &.warn { background: rgba(243,156,18,0.1); color: $color-warning; }
+  &.urgent { background: rgba(231,76,60,0.1); color: $color-error; }
+}
+
+.mapCard {
+  height: 260rpx;
+  background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+  border-radius: $radius-md;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin-bottom: $spacing-md;
+}
+.mapPin { font-size: 64rpx; margin-bottom: $spacing-sm; }
+.mapText { font-size: $font-size-sm; color: $color-text-secondary; }
+
+.timeline { position: relative; padding-left: 40rpx; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 11rpx;
+  top: 12rpx;
+  bottom: 12rpx;
+  width: 2rpx;
+  background: $color-divider;
+}
+.tlItem {
+  position: relative;
+  padding-bottom: $spacing-lg;
+  &:last-child { padding-bottom: 0; }
+}
+.tlDot {
+  position: absolute;
+  left: -40rpx;
+  top: 6rpx;
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: $color-border;
+  border: 4rpx solid $color-bg-card;
+  &.done { background: $color-success; }
+  &.active { background: #8E44AD; }
+}
+.tlContent {}
+.tlTitle { font-size: $font-size-md; font-weight: $font-weight-semibold; color: $color-text-primary; margin-bottom: 4rpx; }
+.tlTime { font-size: $font-size-xs; color: $color-text-tertiary; margin-bottom: 4rpx; }
+.tlDesc { font-size: $font-size-sm; color: $color-text-secondary; }
+
+.actionRow {
+  display: flex;
+  gap: $spacing-sm;
+  margin-top: $spacing-md;
+}
+.actionBtn {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-md;
+  border-radius: $radius-button;
   font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  &.primary { background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%); color: $color-text-white; }
+  &.success { background: linear-gradient(135deg, $color-success 0%, #2ECC71 100%); color: $color-text-white; }
+  &.outline { background: transparent; border: 1rpx solid $color-border; color: $color-text-secondary; }
+}
+
+.stockVisual {
+  height: 24rpx;
+  background: $color-bg-hover;
+  border-radius: 12rpx;
+  overflow: hidden;
+  margin-bottom: $spacing-sm;
+}
+.stockFill {
+  height: 100%;
+  border-radius: 12rpx;
+  transition: width 0.3s;
+}
+.stockLegend {
+  display: flex;
+  justify-content: space-between;
+  font-size: $font-size-xs;
   color: $color-text-tertiary;
-  text-align: center;
 }

@@ -6,62 +6,65 @@ import styles from './index.module.scss';
 import StatCard from '@/components/StatCard';
 import ScheduleCard from '@/components/ScheduleCard';
 import MaterialCard from '@/components/MaterialCard';
-import { scheduleList, processList, productList } from '@/data/schedules';
-import { materialList, materialCategories } from '@/data/materials';
+import { processList } from '@/data/schedules';
+import { materialCategories } from '@/data/materials';
 import { StatCardData, ScheduleItem, MaterialItem, ProductItem } from '@/types';
+import { useStore } from '@/store';
 
 const ProductionPage: React.FC = () => {
+  const { schedules, materials, products } = useStore();
   const [activeTab, setActiveTab] = useState<'schedule' | 'material' | 'product'>('schedule');
   const [activeMaterialCat, setActiveMaterialCat] = useState('all');
 
-  const stats: StatCardData[] = [
+  const stats: StatCardData[] = useMemo(() => [
     {
       title: '今日排期',
-      value: scheduleList.filter(s => s.status !== 'completed').length,
+      value: schedules.filter(s => s.status !== 'completed').length,
       subTitle: '个工序任务',
       color: '#2980B9'
     },
     {
       title: '进行中',
-      value: scheduleList.filter(s => s.status === 'processing').length,
+      value: schedules.filter(s => s.status === 'processing').length,
       subTitle: '个工序',
       color: '#27AE60'
     },
     {
       title: '材料品类',
-      value: materialList.length,
+      value: materials.length,
       subTitle: '种材料',
       color: '#D4A574'
     },
     {
       title: '成品档案',
-      value: productList.length,
+      value: products.length,
       subTitle: '份记录',
       color: '#8E44AD'
     }
-  ];
+  ], [schedules, materials, products]);
 
   const processCounts = useMemo(() => {
     const counts: Record<string, number> = {};
     processList.forEach(p => {
-      counts[p.key] = scheduleList.filter(s => s.process === p.key && s.status !== 'completed').length;
+      counts[p.key] = schedules.filter(s => s.process === p.key && s.status !== 'completed').length;
     });
     return counts;
-  }, []);
+  }, [schedules]);
 
   const filteredMaterials = useMemo(() => {
-    if (activeMaterialCat === 'all') return materialList;
-    return materialList.filter(m => m.category === activeMaterialCat);
-  }, [activeMaterialCat]);
+    if (activeMaterialCat === 'all') return materials;
+    return materials.filter(m => m.category === activeMaterialCat);
+  }, [activeMaterialCat, materials]);
 
   const processingSchedules = useMemo(() =>
-    scheduleList.filter(s => s.status === 'processing'), []);
+    schedules.filter(s => s.status === 'processing'), [schedules]);
   const waitingSchedules = useMemo(() =>
-    scheduleList.filter(s => s.status === 'waiting'), []);
+    schedules.filter(s => s.status === 'waiting'), [schedules]);
   const completedSchedules = useMemo(() =>
-    scheduleList.filter(s => s.status === 'completed'), []);
+    schedules.filter(s => s.status === 'completed'), [schedules]);
 
-  const lowStockCount = materialList.filter(m => m.stock <= m.minStock * 1.5).length;
+  const lowStockCount = useMemo(() =>
+    materials.filter(m => m.stock <= m.minStock * 1.5).length, [materials]);
 
   const getProcessColor = (process: string) => {
     const p = processList.find(x => x.key === process);
@@ -239,9 +242,9 @@ const ProductionPage: React.FC = () => {
         <View className={styles.section}>
           <View className={styles.sectionHeader}>
             <Text className={styles.sectionTitle}>成品档案</Text>
-            <Text className={styles.sectionAction}>共 {productList.length} 份</Text>
+            <Text className={styles.sectionAction}>共 {products.length} 份</Text>
           </View>
-          {productList.map(p => (
+          {products.map(p => (
             <View key={p.id} className={styles.productCard} onClick={() => handleProductClick(p)}>
               <View className={styles.productHeader}>
                 <View>

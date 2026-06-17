@@ -4,37 +4,39 @@ import Taro from '@tarojs/taro';
 import classnames from 'classnames';
 import styles from './index.module.scss';
 import OrderCard from '@/components/OrderCard';
-import { orderList, orderStatusList } from '@/data/orders';
+import { orderStatusList } from '@/data/orders';
 import { OrderItem } from '@/types';
+import { useStore } from '@/store';
 
 const OrdersPage: React.FC = () => {
+  const { orders, setOrderUrgent } = useStore();
   const [activeStatus, setActiveStatus] = useState('all');
 
   const orderCounts = useMemo(() => {
-    const counts: Record<string, number> = { all: orderList.length };
+    const counts: Record<string, number> = { all: orders.length };
     orderStatusList.forEach(s => {
       if (s.key === 'all') return;
       if (s.key === 'cancelled') {
-        counts[s.key] = orderList.filter(o => o.status === 'cancelled' || o.status === 'refunded').length;
+        counts[s.key] = orders.filter(o => o.status === 'cancelled' || o.status === 'refunded').length;
       } else {
-        counts[s.key] = orderList.filter(o => o.status === s.key).length;
+        counts[s.key] = orders.filter(o => o.status === s.key).length;
       }
     });
     return counts;
-  }, []);
+  }, [orders]);
 
   const filteredOrders = useMemo(() => {
-    if (activeStatus === 'all') return orderList;
+    if (activeStatus === 'all') return orders;
     if (activeStatus === 'cancelled') {
-      return orderList.filter(o => o.status === 'cancelled' || o.status === 'refunded');
+      return orders.filter(o => o.status === 'cancelled' || o.status === 'refunded');
     }
-    return orderList.filter(o => o.status === activeStatus);
-  }, [activeStatus]);
+    return orders.filter(o => o.status === activeStatus);
+  }, [activeStatus, orders]);
 
-  const pendingCount = orderList.filter(o => o.status === 'pending').length;
-  const producingCount = orderList.filter(o => o.status === 'producing').length;
-  const urgentCount = orderList.filter(o => o.isUrgent && (o.status === 'pending' || o.status === 'producing')).length;
-  const deliveringCount = orderList.filter(o => o.status === 'delivering').length;
+  const pendingCount = orders.filter(o => o.status === 'pending').length;
+  const producingCount = orders.filter(o => o.status === 'producing').length;
+  const urgentCount = orders.filter(o => o.isUrgent && ['pending', 'producing', 'delivering'].includes(o.status)).length;
+  const deliveringCount = orders.filter(o => o.status === 'delivering').length;
 
   const handleNewOrder = () => {
     Taro.showToast({ title: '新建订单功能', icon: 'none' });
@@ -53,14 +55,20 @@ const OrdersPage: React.FC = () => {
   };
 
   const handleUrgent = (order: OrderItem) => {
+    if (order.isUrgent) {
+      Taro.showToast({ title: '该订单已是急单', icon: 'none' });
+      return;
+    }
+    const newAmount = Math.round(order.unitPrice * 1.3) * order.quantity;
     Taro.showModal({
       title: '加急确认',
-      content: `确定将订单 ${order.orderNo} 设为急单？加急费将增加30%。`,
+      content: `确定将订单 ${order.orderNo} 设为急单？\n加急费增加30%\n单价：¥${order.unitPrice} → ¥${Math.round(order.unitPrice * 1.3)}\n总金额：¥${order.totalAmount} → ¥${newAmount}`,
       confirmText: '确认加急',
       confirmColor: '#E74C3C',
       success: (res) => {
         if (res.confirm) {
-          Taro.showToast({ title: '已设为急单加急', icon: 'success' });
+          setOrderUrgent(order.id, true);
+          Taro.showToast({ title: '已设为急单', icon: 'success' });
         }
       }
     });
